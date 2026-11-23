@@ -28,7 +28,7 @@
   --gold-1:#f0cf6a; --gold-2:#b5852a; --silver-1:#f1f4f8; --silver-2:#a3adbb; --coin-ink:#3d4450;
   --gold-ink:#8f6210; --bar-other:#a7b0bf;
   --tree-1:#5f9f6b; --tree-2:#3f7f50; --tree-hi:#8cc596; --trunk:#8b6b4b; --hl:rgb(240 207 106 / .6);
-  --v1:#2563eb; --v2:#0f9d6b; --v3:#c26a1d;
+  --v1:#2563eb; --v2:#0f9d6b; --v3:#c26a1d; --v4:#c2417a;
   --space-0:#020617; --space-1:#0f172a; --space-2:#1e293b; --space-ink:#f1f5f9; --space-muted:#a3b3ca; --space-glow:#3b82f6;
   --shadow:15 23 42; --white:255 255 255;
   --ctl:var(--muted); --ctl-hover:var(--ink); --ctl-bg:rgb(var(--white) / .72); --ctl-line:var(--line);
@@ -581,6 +581,12 @@ mark.hl{color:inherit;padding:0 .06em;border-radius:3px;background:linear-gradie
 .toast.is-on{opacity:1;transform:none}
 .app.is-space .toast{background:var(--space-ink);color:var(--space-1)}
 
+/* five-message deck: cards beyond the two neighbours wait out of sight */
+.card.is-back{z-index:0;opacity:0;pointer-events:none;transform:translate3d(0, 0, -420px) scale(.8)}
+.quote.is-long{font-size:clamp(15px, min(1.55vw, 2.6vh), 20px)}
+@media (max-width:960px){ .tab .last{display:none} }
+@media (max-width:560px){ .tab b{display:none} .tab{padding:5px} .tab-bar{left:8px;right:8px} .tabs{gap:8px} }
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-delay:0s !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
 }
@@ -610,18 +616,35 @@ mark.hl{color:inherit;padding:0 .06em;border-radius:3px;background:linear-gradie
               <span class="qmark" aria-hidden="true">“</span>
               <header class="card-who">
                 <span class="ava" aria-hidden="true">BM</span>
-                <span class="who-text"><b>Brendan Murphy</b><small>Direct message</small></span>
+                <span class="who-text"><b>Brendan Murphy</b><small>Trial team chat</small></span>
               </header>
-              <p class="quote">That is a <mark class="hl">game changer</mark> for me. There will <mark class="hl">always be someone to call</mark>. Previously I was calling just recent sign ups.</p>
+              <p class="quote">I visited an area today I am not overly familiar with. I used the Cluster app. Visited a small village and found a small industrial estate (13 businesses), cafe, pub, 2 garages. … Your system allowed me to zoom in and <mark class="hl">hit the target (4 RV’s)</mark>. <mark class="hl">2 more probably will sign</mark> when I revisit.</p>
               <footer class="card-foot">
-                <span class="benefit">Always someone to call</span>
+                <span class="benefit">Hit the target in a new area</span>
                 <button class="react" type="button" aria-label="React to Brendan’s message"><span aria-hidden="true">❤️</span>React</button>
               </footer>
             </div>
           </div>
         </article>
-        <article class="card is-right" style="--av:var(--v2)">
+        <article class="card is-right" style="--av:var(--v4)">
           <div class="card-in" style="--k:1">
+            <div class="card-face">
+              <span class="glare" aria-hidden="true"></span>
+              <span class="qmark" aria-hidden="true">“</span>
+              <header class="card-who">
+                <span class="ava" aria-hidden="true">MA</span>
+                <span class="who-text"><b>Martin Amankwaah</b><small>Direct message</small></span>
+              </header>
+              <p class="quote">Some <mark class="hl">results are due to the call feature</mark>, <mark class="hl">extremely useful</mark>. Please can [we] use this [Cluster] for ever. 🙏🏾❤️</p>
+              <footer class="card-foot">
+                <span class="benefit">Results from the call feature</span>
+                <button class="react" type="button" aria-label="React to Martin’s message"><span aria-hidden="true">❤️</span>React</button>
+              </footer>
+            </div>
+          </div>
+        </article>
+        <article class="card is-back" style="--av:var(--v2)">
+          <div class="card-in" style="--k:2">
             <div class="card-face">
               <span class="glare" aria-hidden="true"></span>
               <span class="qmark" aria-hidden="true">“</span>
@@ -637,8 +660,25 @@ mark.hl{color:inherit;padding:0 .06em;border-radius:3px;background:linear-gradie
             </div>
           </div>
         </article>
+        <article class="card is-back" style="--av:var(--v1)">
+          <div class="card-in" style="--k:3">
+            <div class="card-face">
+              <span class="glare" aria-hidden="true"></span>
+              <span class="qmark" aria-hidden="true">“</span>
+              <header class="card-who">
+                <span class="ava" aria-hidden="true">BM</span>
+                <span class="who-text"><b>Brendan Murphy</b><small>Direct message</small></span>
+              </header>
+              <p class="quote">That is a <mark class="hl">game changer</mark> for me. There will <mark class="hl">always be someone to call</mark>. Previously I was calling just recent sign ups.</p>
+              <footer class="card-foot">
+                <span class="benefit">Always someone to call</span>
+                <button class="react" type="button" aria-label="React to Brendan’s message"><span aria-hidden="true">❤️</span>React</button>
+              </footer>
+            </div>
+          </div>
+        </article>
         <article class="card is-left" style="--av:var(--v3)">
-          <div class="card-in" style="--k:2">
+          <div class="card-in" style="--k:4">
             <div class="card-face">
               <span class="glare" aria-hidden="true"></span>
               <span class="qmark" aria-hidden="true">“</span>
@@ -646,7 +686,7 @@ mark.hl{color:inherit;padding:0 .06em;border-radius:3px;background:linear-gradie
                 <span class="ava" aria-hidden="true">DC</span>
                 <span class="who-text"><b>Darius Cocean</b><small>Field team channel</small></span>
               </header>
-              <p class="quote">Thanks again for your addition to the cluster app for revisits. <mark class="hl">Amazing effort</mark> Moiz 👊👊</p>
+              <p class="quote">Thanks again for your addition to the Cluster app for revisits. <mark class="hl">Amazing effort</mark> Moiz 👊👊</p>
               <footer class="card-foot">
                 <span class="benefit">Revisits, now in the app</span>
                 <button class="react" type="button" aria-label="React to Darius’s message"><span aria-hidden="true">❤️</span>React</button>
@@ -656,9 +696,11 @@ mark.hl{color:inherit;padding:0 .06em;border-radius:3px;background:linear-gradie
         </article>
       </div>
       <div class="tabs" aria-label="Choose a message">
-        <button class="tab" type="button" aria-pressed="true" style="--av:var(--v1)"><span class="ava" aria-hidden="true">BM</span><b>Brendan<span class="last"> Murphy</span></b><span class="tab-bar" aria-hidden="true"><i></i></span></button>
-        <button class="tab" type="button" aria-pressed="false" style="--av:var(--v2)"><span class="ava" aria-hidden="true">TK</span><b>Tejal<span class="last"> Karelia</span></b><span class="tab-bar" aria-hidden="true"><i></i></span></button>
-        <button class="tab" type="button" aria-pressed="false" style="--av:var(--v3)"><span class="ava" aria-hidden="true">DC</span><b>Darius<span class="last"> Cocean</span></b><span class="tab-bar" aria-hidden="true"><i></i></span></button>
+        <button class="tab" type="button" aria-pressed="true" aria-label="Brendan Murphy: hit the target in a new area" style="--av:var(--v1)"><span class="ava" aria-hidden="true">BM</span><b>Brendan<span class="last"> Murphy</span></b><span class="tab-bar" aria-hidden="true"><i></i></span></button>
+        <button class="tab" type="button" aria-pressed="false" aria-label="Martin Amankwaah: results from the call feature" style="--av:var(--v4)"><span class="ava" aria-hidden="true">MA</span><b>Martin<span class="last"> Amankwaah</span></b><span class="tab-bar" aria-hidden="true"><i></i></span></button>
+        <button class="tab" type="button" aria-pressed="false" aria-label="Tejal Karelia: less time on prep" style="--av:var(--v2)"><span class="ava" aria-hidden="true">TK</span><b>Tejal<span class="last"> Karelia</span></b><span class="tab-bar" aria-hidden="true"><i></i></span></button>
+        <button class="tab" type="button" aria-pressed="false" aria-label="Brendan Murphy: always someone to call" style="--av:var(--v1)"><span class="ava" aria-hidden="true">BM</span><b>Brendan<span class="last"> Murphy</span></b><span class="tab-bar" aria-hidden="true"><i></i></span></button>
+        <button class="tab" type="button" aria-pressed="false" aria-label="Darius Cocean: revisits, now in the app" style="--av:var(--v3)"><span class="ava" aria-hidden="true">DC</span><b>Darius<span class="last"> Cocean</span></b><span class="tab-bar" aria-hidden="true"><i></i></span></button>
       </div>
     </div>
   </section>
@@ -1384,6 +1426,7 @@ void main() {
     // wrap every word so the front card can be "read" in; longer messages stay on screen longer
     const dwell = cards.map(c => {
       const q = c.querySelector('.quote'); let k = 0;
+      if (q.textContent.length > 230) q.classList.add('is-long');   // long messages get a slightly smaller size
       const walk = node => [...node.childNodes].forEach(ch => {
         if (ch.nodeType === 1) { walk(ch); return; }
         if (ch.nodeType !== 3) return;
@@ -1407,6 +1450,7 @@ void main() {
         c.classList.toggle('is-front', rel === 0);
         c.classList.toggle('is-right', rel === 1);
         c.classList.toggle('is-left', rel === n - 1 && rel !== 1);
+        c.classList.toggle('is-back', rel > 1 && rel < n - 1);
         c.classList.remove('is-reading');
         c.querySelectorAll('button').forEach(b => { b.tabIndex = rel === 0 ? 0 : -1; });
         untilt(i);
